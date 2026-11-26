@@ -134,6 +134,114 @@ export default function SizeGuideModal({ isOpen, onClose, isInverted }) {
                 </div>
               </div>
 
+              {/* Hoodies Bacanal Club */}
+              <div className="space-y-1.5 pt-2 border-t border-current/10">
+                <span className="font-bold text-xs uppercase tracking-wider opacity-90 block">
+                  Hoodies Bacanal Club (Felpa Algodón)
+                </span>
+                <div className="w-full overflow-x-auto my-2 -mx-2 px-2 scrollbar-thin">
+                  <table className="min-w-[320px] w-full text-xs sm:text-sm text-left border-collapse whitespace-nowrap">
+                    <thead>
+                      <tr className="border-b border-current/20 opacity-70">
+                        <th className="py-2 px-3 font-semibold">Talla</th>
+                        <th className="py-2 px-3 font-semibold">Ancho (pecho)</th>
+                        <th className="py-2 px-3 font-semibold">Largo</th>
+                        <th className="py-2 px-3 font-semibold">Manga</th>
+                        <th className="py-2 px-3 font-semibold">Hombros</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-current/10">
+                      <tr>
+                        <td className="py-2 px-3 font-bold">S (Verde)</td>
+                        <td className="py-2 px-3">51 cm</td>
+                        <td className="py-2 px-3">66 cm</td>
+                        <td className="py-2 px-3">68 cm</td>
+                        <td className="py-2 px-3">44 cm</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 font-bold">M (Negro / Verde)</td>
+                        <td className="py-2 px-3">59 cm</td>
+                        <td className="py-2 px-3">69 cm</td>
+                        <td className="py-2 px-3">63 cm</td>
+                        <td className="py-2 px-3">49 cm</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Suéter Off The Shoulder Sacuanjoche */}
+              <div className="space-y-1.5 pt-2 border-t border-current/10">
+                <span className="font-bold text-xs uppercase tracking-wider opacity-90 block">
+                  Suéter Off The Shoulder (Sacuanjoche)
+                </span>
+                <div className="w-full overflow-x-auto my-2 -mx-2 px-2 scrollbar-thin">
+                  <table className="min-w-[320px] w-full text-xs sm:text-sm text-left border-collapse whitespace-nowrap">
+                    <thead>
+                      <tr className="border-b border-current/20 opacity-70">
+                        <th className="py-2 px-3 font-semibold">Talla</th>
+                        <th className="py-2 px-3 font-semibold">Ancho (pecho)</th>
+                        <th className="py-2 px-3 font-semibold">Largo</th>
+                        <th className="py-2 px-3 font-semibold">Manga</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-current/10">
+                      <tr>
+                        <td className="py-2 px-3 font-bold">S</td>
+                        <td className="py-2 px-3">52 cm</td>
+                        <td className="py-2 px-3">58 cm</td>
+                        <td className="py-2 px-3">63 cm</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 font-bold">M</td>
+                        <td className="py-2 px-3">54 cm</td>
+                        <td className="py-2 px-3">63 cm</td>
+                        <td className="py-2 px-3">62 cm</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 font-bold">L</td>
+                        <td className="py-2 px-3">56 cm</td>
+                        <td className="py-2 px-3">63 cm</td>
+                        <td className="py-2 px-3">62 cm</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Slim Fit Nicaragua */}
+              <div className="space-y-1.5 pt-2 border-t border-current/10">
+                <span className="font-bold text-xs uppercase tracking-wider opacity-90 block">
+                  Camisetas Slim Fit (Corte Ceñido)
+                </span>
+                <div className="w-full overflow-x-auto my-2 -mx-2 px-2 scrollbar-thin">
+                  <table className="min-w-[320px] w-full text-xs sm:text-sm text-left border-collapse whitespace-nowrap">
+                    <thead>
+                      <tr className="border-b border-current/20 opacity-70">
+                        <th className="py-2 px-3 font-semibold">Talla</th>
+                        <th className="py-2 px-3 font-semibold">Ancho (pecho)</th>
+                        <th className="py-2 px-3 font-semibold">Largo</th>
+                        <th className="py-2 px-3 font-semibold">Manga</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-current/10">
+                      <tr>
+                        <td className="py-2 px-3 font-bold">M</td>
+                        <td className="py-2 px-3">50 cm</td>
+                        <td className="py-2 px-3">71 cm</td>
+                        <td className="py-2 px-3">20 cm</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 font-bold">L</td>
+                        <td className="py-2 px-3">55 cm</td>
+                        <td className="py-2 px-3">76 cm</td>
+                        <td className="py-2 px-3">22 cm</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
               {/* Tote Bags */}
               <div className="space-y-1.5 pt-2 border-t border-current/10">
                 <span className="font-bold text-xs uppercase tracking-wider opacity-90 block">

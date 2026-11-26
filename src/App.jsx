@@ -23,6 +23,7 @@ const EXCHANGE_RATE = 36.6243;
 // Secciones de navegación
 const NAV_SECTIONS = [
   { id: 'hero', label: 'MITOS DE LA NOCHE' },
+  { id: 'jingle-bells', label: 'JINGLE BELLS' },
   { id: 'raices', label: 'RAÍCES' },
   { id: 'sazon', label: 'SAZÓN Y SON NICA' },
   { id: 'estampas', label: 'ESTAMPAS DEL PUEBLO' },
@@ -31,6 +32,99 @@ const NAV_SECTIONS = [
 
 // ================= CATÁLOGO COMPLETO DE PRODUCTOS (TODOS CON ASSETS .WEBP OPTIMIZADOS < 185 KB) =================
 const ALL_CATALOG_PRODUCTS = [
+  // --- COLECCIÓN JINGLE BELLS (EDICIÓN ESPECIAL FESTIVA) ---
+  {
+    id: 'sueter-sacuanjoche',
+    collection: 'jingle-bells',
+    name: 'SUÉTER OFF THE SHOULDER SACUANJOCHE',
+    description:
+      'Silueta femenina off-the-shoulder en rojo festivo de autor, celebrando nuestra flor nacional con distinción y calidez.',
+    detail: 'Tejido suave de punto • Escote off-the-shoulder • Flor de Sacuanjoche',
+    price: 680,
+    sizes: ['S', 'M', 'L', 'Otra talla'],
+    image: '/assets/catalog/sueter-sacuanjoche/rojo-1.webp',
+    soldOut: false,
+    darkBg: '#2a0a0c',
+    lightBg: '#f5e3e5',
+    colors: [
+      { id: 'rojo', label: 'Rojo Festivo', bgClass: 'bg-[#A31D24]', price: 680, image: '/assets/catalog/sueter-sacuanjoche/rojo-1.webp' }
+    ],
+    defaultColor: 'rojo'
+  },
+  {
+    id: 'hoodie-bacanal',
+    collection: 'jingle-bells',
+    name: 'HOODIE BACANAL CLUB',
+    description:
+      'Diseño emblemático para las noches frescas de fin de año. Tipografía de autor y silueta urbana clásica con máxima suavidad.',
+    detail: 'Felpa perchada de algodón pesado • Capucha reforzada y bolsillo canguro',
+    price: 780,
+    sizes: ['S', 'M', 'Otra talla'],
+    image: '/assets/catalog/hoodie-bacanal/negro-1.webp',
+    soldOut: false,
+    darkBg: '#0f1713',
+    lightBg: '#e2ede7',
+    colors: [
+      { id: 'negro', label: 'Negro (Talla M)', bgClass: 'bg-[#121212]', price: 780, image: '/assets/catalog/hoodie-bacanal/negro-1.webp' },
+      { id: 'verde', label: 'Verde (Tallas S, M)', bgClass: 'bg-[#1b4332]', price: 780, image: '/assets/catalog/hoodie-bacanal/verde-1.webp' }
+    ],
+    defaultColor: 'negro'
+  },
+  {
+    id: 'estampas-navidenas',
+    collection: 'jingle-bells',
+    name: 'CAMISETA ESTAMPAS NAVIDEÑAS',
+    description:
+      'Composición gráfica de edición navideña inspirada en las tradiciones populares decembrinas sobre algodón blanco puro.',
+    detail: '100% Algodón peinado de 180g • Estampado de temporada de alta definición',
+    price: 490,
+    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
+    image: '/assets/catalog/estampas-navidenas/blanco-1.webp',
+    soldOut: false,
+    darkBg: '#1a1816',
+    lightBg: '#f2eee9',
+    colors: [
+      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 490, image: '/assets/catalog/estampas-navidenas/blanco-1.webp' }
+    ],
+    defaultColor: 'blanco'
+  },
+  {
+    id: 'guardabarranco-nicaragua',
+    collection: 'jingle-bells',
+    name: 'CAMISETA GUARDABARRANCO / NICARAGUA',
+    description:
+      'El vuelo de nuestra ave nacional combinado con tipografía de orgullo patrio en edición especial de temporada.',
+    detail: '100% Algodón peinado de 180g • Serigrafía y DTF de alta definición',
+    price: 450,
+    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
+    image: '/assets/catalog/guardabarranco-nicaragua/blanco-1.webp',
+    soldOut: false,
+    darkBg: '#131e28',
+    lightBg: '#e1e9f0',
+    colors: [
+      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 450, image: '/assets/catalog/guardabarranco-nicaragua/blanco-1.webp' }
+    ],
+    defaultColor: 'blanco'
+  },
+  {
+    id: 'slim-fit-nicaragua',
+    collection: 'jingle-bells',
+    name: 'SLIM FIT NICARAGUA',
+    description:
+      'Corte ceñido moderno que estiliza la figura con detalle tipográfico minimalista de Nicaragua.',
+    detail: 'Algodón peinado con elasticidad comfort • Corte slim fit al cuerpo',
+    price: 560,
+    sizes: ['M', 'L', 'Otra talla'],
+    image: '/assets/catalog/slim-fit-nicaragua/blanco-1.webp',
+    soldOut: false,
+    darkBg: '#1e1c18',
+    lightBg: '#eeebe4',
+    colors: [
+      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 560, image: '/assets/catalog/slim-fit-nicaragua/blanco-1.webp' }
+    ],
+    defaultColor: 'blanco'
+  },
+
   // --- MITOS DE LA NOCHE (HERO SHOWCASE / DROP OCTUBRE) ---
   {
     id: 'cegua-frente',
@@ -145,25 +239,6 @@ const ALL_CATALOG_PRODUCTS = [
     defaultColor: 'crema'
   },
   {
-    id: 'sacuanjoche',
-    collection: 'raices',
-    name: 'SACUANJOCHE',
-    description:
-      'Flor nacional de Nicaragua (Plumeria rubra). Pétalos dorados y fragancia cívica plasmados con sutileza botánica.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/sacuanjoche-photo.webp',
-    soldOut: true,
-    soldOutLabel: 'AGOTADO TEMPORALMENTE',
-    darkBg: '#1c1b18',
-    lightBg: '#e2e0dc',
-    colors: [
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/products/sacuanjoche-photo.webp' }
-    ],
-    defaultColor: 'negro'
-  },
-  {
     id: 'fauna-local',
     collection: 'raices',
     name: 'FAUNA LOCAL',
@@ -264,44 +339,6 @@ const ALL_CATALOG_PRODUCTS = [
   },
 
   // --- SECCIÓN 3: COLECCIÓN ESTAMPAS DEL PUEBLO ---
-  {
-    id: 'catedral',
-    collection: 'estampas',
-    name: 'CATEDRAL DE GRANADA',
-    description:
-      'La joya arquitectónica neoclásica de La Gran Sultana junto a la flor nacional Sacuanjoche y la cordillera volcánica.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/catedral-photo.webp',
-    soldOut: true,
-    soldOutLabel: 'AGOTADO TEMPORALMENTE',
-    darkBg: '#361713',
-    lightBg: '#eedbd5',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/products/catedral-photo.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'isletas',
-    collection: 'estampas',
-    name: 'ISLETAS DE GRANADA',
-    description:
-      'Postal serigráfica del archipiélago volcánico del Gran Lago Cocibolca, con lanchas tradicionales, palmeras y el volcán Mombacho.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/isletas-photo.webp',
-    soldOut: true,
-    soldOutLabel: 'AGOTADO TEMPORALMENTE',
-    darkBg: '#0e282e',
-    lightBg: '#d8eaec',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/products/isletas-photo.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
   {
     id: 'leon-sutiaba',
     collection: 'estampas',
@@ -406,6 +443,7 @@ deepFreeze(ALL_CATALOG_PRODUCTS);
 const resolveCanonicalItem = (rawItem) => resolveCanonicalCartItem(rawItem, ALL_CATALOG_PRODUCTS);
 
 // Divisiones por colección para las secciones y carruseles
+const JINGLE_BELLS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'jingle-bells');
 const MITOS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'mitos');
 const RAICES_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'raices');
 const SAZON_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'sazon');
@@ -1520,6 +1558,19 @@ function AppContent() {
         </div>
       </section>
 
+      {/* ================= SECCIÓN NUEVA: JINGLE BELLS (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
+      <CollectionCarouselSection
+        id="jingle-bells"
+        title="COLECCIÓN JINGLE BELLS"
+        subtitle="Edición especial de temporada: suéteres off-the-shoulder, hoodies de autor y estampas navideñas sobre textil prémium nicaragüense."
+        items={JINGLE_BELLS_ITEMS}
+        currency={currency}
+        formatPrice={formatPrice}
+        isInverted={isInverted}
+        onAddToCart={addItemToCart}
+        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
+      />
+
       {/* ================= SECCIÓN 1: RAÍCES (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
       <CollectionCarouselSection
         id="raices"
@@ -1550,7 +1601,7 @@ function AppContent() {
       <CollectionCarouselSection
         id="estampas"
         title="ESTAMPAS DEL PUEBLO"
-        subtitle="El neoclasicismo granadino, las aguas del Cocibolca, el Sol de Sutiaba y la alegría picaresca de las fiestas patronales de León."
+        subtitle="El Sol de Sutiaba y la alegría picaresca de las fiestas patronales de León sobre algodón peinado nicaragüense."
         items={ESTAMPAS_ITEMS}
         currency={currency}
         formatPrice={formatPrice}

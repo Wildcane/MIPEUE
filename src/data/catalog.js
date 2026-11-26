@@ -7,6 +7,12 @@ export { deepFreeze };
 
 export const COLLECTIONS = [
   {
+    id: 'jingle-bells',
+    name: 'Colección Jingle Bells',
+    description: 'Edición festiva de temporada: suéteres off-the-shoulder, hoodies de autor y estampas navideñas sobre textil prémium.',
+    isLatest: true,
+  },
+  {
     id: 'granada',
     name: 'Colección Granada',
     description: 'La Gran Sultana: arquitectura colonial, el Gran Lago Cocibolca y sabores ancestrales.',
@@ -24,8 +30,7 @@ export const COLLECTIONS = [
   {
     id: 'mitos',
     name: 'Colección Mitos & Masaya',
-    description: 'Última Colección: Leyendas nocturnas de caminos coloniales y siluetas urbanas contemporáneas.',
-    isLatest: true,
+    description: 'Leyendas nocturnas de caminos coloniales y siluetas urbanas contemporáneas.',
   },
   {
     id: 'totebags',
@@ -39,6 +44,7 @@ export const COLOR_SWATCHES = {
   Negro: '#111111',
   Crema: '#E9DFCF',
   Verde: '#13423A',
+  Rojo: '#A31D24',
   Azul: '#1F2A44',
   'Tiras rojas': '#C8382B',
 };
@@ -48,10 +54,16 @@ export const OUT_OF_STOCK = 'Agotado';
 export const TEMP_UNAVAILABLE = 'No disponible temporalmente';
 
 export const STANDARD_SIZES = ['S', 'M', 'L', 'XL', 'Otra talla'];
+export const SWEATER_SIZES = ['S', 'M', 'L', 'Otra talla'];
+export const HOODIE_NEGRO_SIZES = ['M', 'Otra talla'];
+export const HOODIE_VERDE_SIZES = ['S', 'M', 'Otra talla'];
+export const SLIM_FIT_SIZES = ['M', 'L', 'Otra talla'];
 export const TOP_SIZES = ['Unitalla'];
 export const TOTE_SIZES = ['Unitalla (32×35 cm)'];
 
 const SHIRT = 'Camiseta';
+const SWEATER = 'Suéter';
+const HOODIE = 'Hoodie';
 const TOP = 'Top Raglán';
 const TOTE = 'Tote Bag';
 
@@ -71,32 +83,73 @@ const v = (color, price, sizes, status, images, fit = null) => ({
 
 export const PRODUCTS = [
   // ──────────────────────────────────────────
-  // 1. COLECCIÓN GRANADA
+  // 0. COLECCIÓN JINGLE BELLS (NUEVA COLECCIÓN OFICIAL)
   // ──────────────────────────────────────────
   {
-    id: 'catedral-de-granada',
-    name: 'Catedral de Granada',
-    type: SHIRT,
-    collection: 'granada',
-    material: '100% Algodón peinado de 180g • Serigrafía de autor',
+    id: 'sueter-sacuanjoche',
+    name: 'Suéter off the shoulder de sacuanjoche',
+    type: SWEATER,
+    collection: 'jingle-bells',
+    material: 'Tejido suave de punto • Escote off-the-shoulder • Flor nacional Sacuanjoche',
     description:
-      'Homenaje a la joya neoclásica de La Gran Sultana junto al florecimiento de la flor nacional Sacuanjoche y la brisa del Cocibolca.',
+      'Silueta femenina off-the-shoulder en rojo festivo de autor, celebrando nuestra flor nacional con distinción y calidez.',
     variants: [
-      v('Crema', 490, STANDARD_SIZES, IN_STOCK, ['/assets/catalog/catedral-de-granada/crema-1.webp'], 'Normal'),
+      v('Rojo', 680, SWEATER_SIZES, IN_STOCK, pick('sueter-sacuanjoche', ['rojo-1', 'rojo-2', 'rojo-3', 'rojo-4']), 'Clásica'),
     ],
   },
   {
-    id: 'isletas-de-granada',
-    name: 'Isletas de Granada',
-    type: SHIRT,
-    collection: 'granada',
-    material: '100% Algodón peinado • Serigrafía artesanal',
+    id: 'hoodie-bacanal-club',
+    name: 'Hoodie Bacanal Club',
+    type: HOODIE,
+    collection: 'jingle-bells',
+    material: 'Felpa perchada de algodón prémium de alto gramaje • Capucha reforzada y bolsillo canguro',
     description:
-      'Postal serigráfica del archipiélago volcánico en el Gran Lago de Nicaragua, con lanchas tradicionales, palmeras y la cumbre del volcán Mombacho.',
+      'Diseño emblemático para las noches frescas de fin de año. Tipografía de autor y silueta urbana clásica con máxima suavidad.',
     variants: [
-      v('Blanco', 480, STANDARD_SIZES, IN_STOCK, ['/assets/catalog/isletas-de-granada/blanco-1.webp'], 'Normal'),
+      v('Negro', 780, HOODIE_NEGRO_SIZES, IN_STOCK, pick('hoodie-bacanal', ['negro-1', 'negro-2', 'negro-3']), 'Clásica'),
+      v('Verde', 780, HOODIE_VERDE_SIZES, IN_STOCK, pick('hoodie-bacanal', ['verde-1', 'verde-2', 'verde-3']), 'Clásica'),
     ],
   },
+  {
+    id: 'estampas-navidenas',
+    name: 'Camiseta Estampas navideñas',
+    type: SHIRT,
+    collection: 'jingle-bells',
+    material: '100% Algodón peinado de 180g • Estampado de temporada de alta definición',
+    description:
+      'Composición gráfica de edición navideña inspirada en las tradiciones populares decembrinas sobre algodón blanco puro.',
+    variants: [
+      v('Blanco', 490, STANDARD_SIZES, IN_STOCK, pick('estampas-navidenas', ['blanco-1', 'blanco-2', 'blanco-3']), 'Normal'),
+    ],
+  },
+  {
+    id: 'guardabarranco-nicaragua',
+    name: 'Camiseta Guardabarranco/Nicaragua',
+    type: SHIRT,
+    collection: 'jingle-bells',
+    material: '100% Algodón peinado de 180g • Serigrafía y DTF de alta definición',
+    description:
+      'El vuelo de nuestra ave nacional combinado con tipografía de orgullo patrio en edición especial de temporada.',
+    variants: [
+      v('Blanco', 450, STANDARD_SIZES, IN_STOCK, pick('guardabarranco-nicaragua', ['blanco-1', 'blanco-2', 'blanco-3', 'blanco-4']), 'Normal'),
+    ],
+  },
+  {
+    id: 'slim-fit-nicaragua',
+    name: 'Slim Fit Nicaragua',
+    type: SHIRT,
+    collection: 'jingle-bells',
+    material: 'Algodón peinado con elasticidad comfort • Corte slim fit al cuerpo',
+    description:
+      'Corte ceñido moderno que estiliza la figura con detalle tipográfico minimalista de Nicaragua.',
+    variants: [
+      v('Blanco', 560, SLIM_FIT_SIZES, IN_STOCK, pick('slim-fit-nicaragua', ['blanco-1', 'blanco-2', 'blanco-3']), 'Normal'),
+    ],
+  },
+
+  // ──────────────────────────────────────────
+  // 1. COLECCIÓN GRANADA
+  // ──────────────────────────────────────────
   {
     id: 'sopa-de-queso',
     name: 'Sopa de Queso',
@@ -108,18 +161,6 @@ export const PRODUCTS = [
     variants: [
       v('Crema', 490, STANDARD_SIZES, IN_STOCK, ['/assets/catalog/sopa-de-queso/crema-1.webp'], 'Normal'),
       v('Blanco', 480, STANDARD_SIZES, IN_STOCK, ['/assets/products/page2-cutout-2.webp'], 'Normal'),
-    ],
-  },
-  {
-    id: 'sacuanjoche',
-    name: 'Sacuanjoche',
-    type: SHIRT,
-    collection: 'granada',
-    material: '100% Algodón peinado • Serigrafía botánica',
-    description:
-      'Plumeria rubra: Flor Nacional de Nicaragua. Emblema sagrado prehispánico presente en los patios coloniales y festividades religiosas.',
-    variants: [
-      v('Negro', 480, STANDARD_SIZES, IN_STOCK, pick('sacuanjoche', ['negro-1']), 'Normal'),
     ],
   },
 
@@ -325,6 +366,10 @@ export const PRODUCTS = [
 deepFreeze(COLLECTIONS);
 deepFreeze(COLOR_SWATCHES);
 deepFreeze(STANDARD_SIZES);
+deepFreeze(SWEATER_SIZES);
+deepFreeze(HOODIE_NEGRO_SIZES);
+deepFreeze(HOODIE_VERDE_SIZES);
+deepFreeze(SLIM_FIT_SIZES);
 deepFreeze(TOP_SIZES);
 deepFreeze(TOTE_SIZES);
 deepFreeze(PRODUCTS);
