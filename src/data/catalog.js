@@ -37,6 +37,11 @@ export const COLLECTIONS = [
     name: 'Colección Tote Bags',
     description: 'Bolsos de lona cruda resistente de 32 × 35 cm con técnica DTF para acompañar tu día a día.',
   },
+  {
+    id: 'stickers',
+    name: 'Colección Stickers',
+    description: 'Set exclusivo de stickers troquelados en vinil mate resistente al agua y rayos UV con ilustraciones de identidad popular.',
+  },
 ];
 
 export const COLOR_SWATCHES = {
@@ -58,6 +63,7 @@ export const SWEATER_SIZES = ['S', 'M', 'L', 'Otra talla'];
 export const HOODIE_NEGRO_SIZES = ['M', 'Otra talla'];
 export const HOODIE_VERDE_SIZES = ['S', 'M', 'Otra talla'];
 export const SLIM_FIT_SIZES = ['M', 'L', 'Otra talla'];
+export const STICKER_SIZES = ['Paquete estándar'];
 export const TOP_SIZES = ['Unitalla'];
 export const TOTE_SIZES = ['Unitalla (32×35 cm)'];
 
@@ -66,6 +72,7 @@ const SWEATER = 'Suéter';
 const HOODIE = 'Hoodie';
 const TOP = 'Top Raglán';
 const TOTE = 'Tote Bag';
+const STICKER = 'Sticker';
 
 const pick = (product, files) => files.map((f) => `/assets/catalog/${product}/${f}.webp`);
 
@@ -360,6 +367,35 @@ export const PRODUCTS = [
       v('Crema', 430, TOTE_SIZES, IN_STOCK, pick('nicaragua', ['tote-bag-1'])),
     ],
   },
+
+  // ──────────────────────────────────────────
+  // 6. COLECCIÓN STICKERS
+  // ──────────────────────────────────────────
+  {
+    id: 'paquete-5-stickers',
+    name: 'Paquete de 5 stickers',
+    type: STICKER,
+    collection: 'stickers',
+    material: 'Vinil mate laminado prémium • Resistente al agua y al sol • Corte troquelado',
+    description:
+      'Set exclusivo de 5 stickers coleccionables con ilustraciones de identidad nicaragüense. Ideales para termos, laptops y libretas.',
+    variants: [
+      v(
+        'Verde',
+        110,
+        STICKER_SIZES,
+        IN_STOCK,
+        [
+          '/assets/catalog/stickers/pack-stickers-1.webp',
+          '/assets/catalog/stickers/pack-stickers-2.webp',
+          '/assets/catalog/stickers/pack-stickers-3.webp',
+          '/assets/catalog/stickers/pack-stickers-4.webp',
+          '/assets/catalog/stickers/pack-stickers-5.webp',
+        ],
+        'Clásica'
+      ),
+    ],
+  },
 ];
 
 // Congelamiento profundo inmutable de todas las estructuras oficiales
@@ -370,6 +406,7 @@ deepFreeze(SWEATER_SIZES);
 deepFreeze(HOODIE_NEGRO_SIZES);
 deepFreeze(HOODIE_VERDE_SIZES);
 deepFreeze(SLIM_FIT_SIZES);
+deepFreeze(STICKER_SIZES);
 deepFreeze(TOP_SIZES);
 deepFreeze(TOTE_SIZES);
 deepFreeze(PRODUCTS);

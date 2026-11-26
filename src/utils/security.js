@@ -66,6 +66,10 @@ export function resolveCanonicalCartItem(rawItem, catalogProducts) {
       prod.colors.find((c) => c.id === colorId) ||
       prod.colors.find((c) => c.id === prod.defaultColor) ||
       prod.colors[0];
+  } else if (prod.variants && prod.variants.length > 0) {
+    variant =
+      prod.variants.find((v) => v.color?.toLowerCase() === colorId?.toLowerCase()) ||
+      prod.variants[0];
   }
 
   const verifiedPrice = variant?.price ?? prod.price;
@@ -73,23 +77,31 @@ export function resolveCanonicalCartItem(rawItem, catalogProducts) {
     return null;
   }
 
-  const validSizes = Array.isArray(prod.sizes) && prod.sizes.length > 0 ? prod.sizes : ['Unitalla'];
+  const validSizes = Array.isArray(prod.sizes) && prod.sizes.length > 0
+    ? prod.sizes
+    : Array.isArray(variant?.sizes) && variant.sizes.length > 0
+    ? variant.sizes
+    : ['Unitalla'];
   const sanitizedSize = typeof rawItem.size === 'string' && rawItem.size.trim()
     ? rawItem.size.trim()
     : validSizes[0];
 
-  const colorLabel = variant?.label ? ` (${variant.label})` : '';
+  const colorLabel = variant?.label
+    ? ` (${variant.label})`
+    : variant?.color
+    ? ` (${variant.color})`
+    : '';
   const qty = Math.max(1, Math.min(99, parseInt(rawItem.qty, 10) || 1));
 
   return {
-    key: `${prod.id}-${variant?.id || 'default'}-${sanitizedSize}`,
-    id: `${prod.id}-${variant?.id || 'default'}`,
+    key: `${prod.id}-${variant?.id || variant?.color || 'default'}-${sanitizedSize}`,
+    id: `${prod.id}-${variant?.id || variant?.color || 'default'}`,
     productId: prod.id,
-    colorId: variant?.id || 'default',
+    colorId: variant?.id || variant?.color || 'default',
     name: `${prod.name}${colorLabel}`,
     size: sanitizedSize,
     price: verifiedPrice, // Precio canónico inmutable verificado
-    image: variant?.image || prod.image,
+    image: variant?.image || (variant?.images && variant.images[0]) || prod.image,
     qty: qty
   };
 }

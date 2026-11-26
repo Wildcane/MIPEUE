@@ -27,7 +27,8 @@ const NAV_SECTIONS = [
   { id: 'raices', label: 'RAÍCES' },
   { id: 'sazon', label: 'SAZÓN Y SON NICA' },
   { id: 'estampas', label: 'ESTAMPAS DEL PUEBLO' },
-  { id: 'totebags', label: 'TOTE BAGS' }
+  { id: 'totebags', label: 'TOTE BAGS' },
+  { id: 'stickers', label: 'STICKERS' }
 ];
 
 // ================= CATÁLOGO COMPLETO DE PRODUCTOS (TODOS CON ASSETS .WEBP OPTIMIZADOS < 185 KB) =================
@@ -432,6 +433,30 @@ const ALL_CATALOG_PRODUCTS = [
       { id: 'crema', label: 'Tiras Crema / Lona Cruda', bgClass: 'bg-[#e6e1d5]', price: 430, image: '/assets/products/tote-nicaragua.webp' }
     ],
     defaultColor: 'crema'
+  },
+
+  // --- SECCIÓN 5: COLECCIÓN STICKERS ---
+  {
+    id: 'paquete-5-stickers',
+    collection: 'stickers',
+    name: 'PAQUETE DE 5 STICKERS',
+    description:
+      'Set exclusivo de 5 stickers en vinil mate de alto gramaje resistente al agua y rayos UV. Diseños de autor inspirados en la identidad nicaragüense.',
+    detail: 'Vinil mate laminado prémium • Resistente al agua y al sol • Corte troquelado',
+    price: 110,
+    sizes: ['Paquete estándar'],
+    image: '/assets/catalog/stickers/pack-stickers-1.webp',
+    soldOut: false,
+    darkBg: '#0f2922',
+    lightBg: '#dcece7',
+    colors: [
+      { id: 'verde', label: 'Pack Completo', bgClass: 'bg-[#13423A]', price: 110, image: '/assets/catalog/stickers/pack-stickers-1.webp' },
+      { id: 'detalle-1', label: 'Muestrario 1', bgClass: 'bg-[#B91C1C]', price: 110, image: '/assets/catalog/stickers/pack-stickers-2.webp' },
+      { id: 'detalle-2', label: 'Muestrario 2', bgClass: 'bg-[#E9DFCF]', price: 110, image: '/assets/catalog/stickers/pack-stickers-3.webp' },
+      { id: 'detalle-3', label: 'Muestrario 3', bgClass: 'bg-[#111111]', price: 110, image: '/assets/catalog/stickers/pack-stickers-4.webp' },
+      { id: 'detalle-4', label: 'Muestrario 4', bgClass: 'bg-[#1F2A44]', price: 110, image: '/assets/catalog/stickers/pack-stickers-5.webp' }
+    ],
+    defaultColor: 'verde'
   }
 ];
 
@@ -449,6 +474,7 @@ const RAICES_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'raices
 const SAZON_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'sazon');
 const ESTAMPAS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'estampas');
 const TOTE_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'totebags');
+const STICKERS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'stickers');
 
 // Función helper para obtener 3 elementos cíclicos de forma segura
 const getCyclicItems = (arr, startIndex, count = 3) => {
@@ -761,8 +787,8 @@ function CarouselProductCard({
             </div>
           )}
 
-          {/* Cantidad para Tote Bags */}
-          {product.collection === 'totebags' && (
+          {/* Cantidad para Tote Bags y Stickers */}
+          {(product.collection === 'totebags' || product.collection === 'stickers') && (
             <div className="flex items-center justify-between pt-1">
               <span className="text-[11px] uppercase tracking-wider opacity-75 font-medium">
                 Cantidad:
@@ -865,7 +891,12 @@ function CollectionCarouselSection({
   };
 
   const safeIndex = safeItems.length > 0 ? (index % safeItems.length) : 0;
-  const visibleItems = useMemo(() => getCyclicItems(safeItems, safeIndex, 3), [safeItems, safeIndex]);
+  const visibleItems = useMemo(() => {
+    if (safeItems.length === 1) {
+      return [{ item: safeItems[0], originalIndex: 0 }];
+    }
+    return getCyclicItems(safeItems, safeIndex, 3);
+  }, [safeItems, safeIndex]);
 
   return (
     <section
@@ -891,32 +922,34 @@ function CollectionCarouselSection({
           </div>
 
           {/* Flechas de navegación del carrusel */}
-          <div className="flex items-center gap-3 self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label={`Anterior en ${title}`}
-              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                isInverted
-                  ? 'bg-white/60 border-[#081f1a]/20 text-[#081f1a] hover:bg-[#081f1a] hover:text-[#e6e1d5]'
-                  : 'bg-black/30 border-[#e6e1d5]/20 text-[#e6e1d5] hover:bg-[#e6e1d5] hover:text-[#081f1a]'
-              }`}
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label={`Siguiente en ${title}`}
-              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                isInverted
-                  ? 'bg-white/60 border-[#081f1a]/20 text-[#081f1a] hover:bg-[#081f1a] hover:text-[#e6e1d5]'
-                  : 'bg-black/30 border-[#e6e1d5]/20 text-[#e6e1d5] hover:bg-[#e6e1d5] hover:text-[#081f1a]'
-              }`}
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+          {safeItems.length > 1 && (
+            <div className="flex items-center gap-3 self-end sm:self-auto">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label={`Anterior en ${title}`}
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                  isInverted
+                    ? 'bg-white/60 border-[#081f1a]/20 text-[#081f1a] hover:bg-[#081f1a] hover:text-[#e6e1d5]'
+                    : 'bg-black/30 border-[#e6e1d5]/20 text-[#e6e1d5] hover:bg-[#e6e1d5] hover:text-[#081f1a]'
+                }`}
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label={`Siguiente en ${title}`}
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                  isInverted
+                    ? 'bg-white/60 border-[#081f1a]/20 text-[#081f1a] hover:bg-[#081f1a] hover:text-[#e6e1d5]'
+                    : 'bg-black/30 border-[#e6e1d5]/20 text-[#e6e1d5] hover:bg-[#e6e1d5] hover:text-[#081f1a]'
+                }`}
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Carrusel interactivo en bucle continuo (3 en desktop, 1 en mobile) */}
@@ -933,12 +966,18 @@ function CollectionCarouselSection({
               initial="enter"
               animate="center"
               exit="exit"
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"
+              className={
+                safeItems.length === 1
+                  ? 'flex justify-center'
+                  : 'grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8'
+              }
             >
               {visibleItems.map(({ item: product }, colIdx) => (
                 <div
                   key={`${product.id}-${colIdx}`}
-                  className={`${colIdx > 0 ? 'hidden md:flex' : 'flex'} flex-col h-full`}
+                  className={`${colIdx > 0 ? 'hidden md:flex' : 'flex'} flex-col h-full ${
+                    safeItems.length === 1 ? 'w-full max-w-sm' : ''
+                  }`}
                 >
                   <CarouselProductCard
                     product={product}
@@ -1623,7 +1662,20 @@ function AppContent() {
         onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
       />
 
-      {/* ================= SECCIÓN 5: NUESTRA HISTORIA / MANIFIESTO (#historia) ================= */}
+      {/* ================= SECCIÓN 5: STICKERS ================= */}
+      <CollectionCarouselSection
+        id="stickers"
+        title="STICKERS"
+        subtitle="Set exclusivo de 5 stickers troquelados en vinil mate de alta resistencia al agua y rayos solares con ilustraciones de identidad popular pinolera."
+        items={STICKERS_ITEMS}
+        currency={currency}
+        formatPrice={formatPrice}
+        isInverted={isInverted}
+        onAddToCart={addItemToCart}
+        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
+      />
+
+      {/* ================= SECCIÓN 6: NUESTRA HISTORIA / MANIFIESTO (#historia) ================= */}
       <section
         id="historia"
         className={`py-16 sm:py-24 px-6 md:px-14 lg:px-20 border-t transition-colors duration-500 ${
