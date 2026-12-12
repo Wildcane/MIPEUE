@@ -12,7 +12,12 @@ import {
   Ruler,
   ArrowLeftRight
 } from 'lucide-react';
-import { deepFreeze, sanitizeUserInput, resolveCanonicalCartItem } from './utils/security';
+import { sanitizeUserInput, resolveCanonicalCartItem } from './utils/security';
+import {
+  ALL_CATALOG_PRODUCTS,
+  ACTIVE_COLLECTIONS,
+  NAV_SECTIONS
+} from './data/catalog';
 
 // Carga diferida (lazy loading) del modal de medidas para optimizar el bundle inicial
 const SizeGuideModal = React.lazy(() => import('./components/SizeGuideModal'));
@@ -20,461 +25,12 @@ const SizeGuideModal = React.lazy(() => import('./components/SizeGuideModal'));
 const WHATSAPP_NUMBER = '50583332316';
 const EXCHANGE_RATE = 36.6243;
 
-// Secciones de navegación
-const NAV_SECTIONS = [
-  { id: 'hero', label: 'MITOS DE LA NOCHE' },
-  { id: 'jingle-bells', label: 'JINGLE BELLS' },
-  { id: 'raices', label: 'RAÍCES' },
-  { id: 'sazon', label: 'SAZÓN Y SON NICA' },
-  { id: 'estampas', label: 'ESTAMPAS DEL PUEBLO' },
-  { id: 'totebags', label: 'TOTE BAGS' },
-  { id: 'stickers', label: 'STICKERS' }
-];
-
-// ================= CATÁLOGO COMPLETO DE PRODUCTOS (TODOS CON ASSETS .WEBP OPTIMIZADOS < 185 KB) =================
-const ALL_CATALOG_PRODUCTS = [
-  // --- COLECCIÓN JINGLE BELLS (EDICIÓN ESPECIAL FESTIVA) ---
-  {
-    id: 'sueter-sacuanjoche',
-    collection: 'jingle-bells',
-    name: 'SUÉTER OFF THE SHOULDER SACUANJOCHE',
-    description:
-      'Silueta femenina off-the-shoulder en rojo festivo de autor, celebrando nuestra flor nacional con distinción y calidez.',
-    detail: 'Tejido suave de punto • Escote off-the-shoulder • Flor de Sacuanjoche',
-    price: 680,
-    sizes: ['S', 'M', 'L', 'Otra talla'],
-    image: '/assets/catalog/sueter-sacuanjoche/rojo-1.webp',
-    soldOut: false,
-    darkBg: '#2a0a0c',
-    lightBg: '#f5e3e5',
-    colors: [
-      { id: 'rojo', label: 'Rojo Festivo', bgClass: 'bg-[#A31D24]', price: 680, image: '/assets/catalog/sueter-sacuanjoche/rojo-1.webp' }
-    ],
-    defaultColor: 'rojo'
-  },
-  {
-    id: 'hoodie-bacanal',
-    collection: 'jingle-bells',
-    name: 'HOODIE BACANAL CLUB',
-    description:
-      'Diseño emblemático para las noches frescas de fin de año. Tipografía de autor y silueta urbana clásica con máxima suavidad.',
-    detail: 'Felpa perchada de algodón pesado • Capucha reforzada y bolsillo canguro',
-    price: 780,
-    sizes: ['S', 'M', 'Otra talla'],
-    image: '/assets/catalog/hoodie-bacanal/negro-1.webp',
-    soldOut: false,
-    darkBg: '#0f1713',
-    lightBg: '#e2ede7',
-    colors: [
-      { id: 'negro', label: 'Negro (Talla M)', bgClass: 'bg-[#121212]', price: 780, image: '/assets/catalog/hoodie-bacanal/negro-1.webp' },
-      { id: 'verde', label: 'Verde (Tallas S, M)', bgClass: 'bg-[#1b4332]', price: 780, image: '/assets/catalog/hoodie-bacanal/verde-1.webp' }
-    ],
-    defaultColor: 'negro'
-  },
-  {
-    id: 'estampas-navidenas',
-    collection: 'jingle-bells',
-    name: 'CAMISETA ESTAMPAS NAVIDEÑAS',
-    description:
-      'Composición gráfica de edición navideña inspirada en las tradiciones populares decembrinas sobre algodón blanco puro.',
-    detail: '100% Algodón peinado de 180g • Estampado de temporada de alta definición',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/estampas-navidenas/blanco-1.webp',
-    soldOut: false,
-    darkBg: '#1a1816',
-    lightBg: '#f2eee9',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 490, image: '/assets/catalog/estampas-navidenas/blanco-1.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
-  {
-    id: 'guardabarranco-nicaragua',
-    collection: 'jingle-bells',
-    name: 'CAMISETA GUARDABARRANCO / NICARAGUA',
-    description:
-      'El vuelo de nuestra ave nacional combinado con tipografía de orgullo patrio en edición especial de temporada.',
-    detail: '100% Algodón peinado de 180g • Serigrafía y DTF de alta definición',
-    price: 450,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/guardabarranco-nicaragua/blanco-1.webp',
-    soldOut: false,
-    darkBg: '#131e28',
-    lightBg: '#e1e9f0',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 450, image: '/assets/catalog/guardabarranco-nicaragua/blanco-1.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
-  {
-    id: 'slim-fit-nicaragua',
-    collection: 'jingle-bells',
-    name: 'SLIM FIT NICARAGUA',
-    description:
-      'Corte ceñido moderno que estiliza la figura con detalle tipográfico minimalista de Nicaragua.',
-    detail: 'Algodón peinado con elasticidad comfort • Corte slim fit al cuerpo',
-    price: 560,
-    sizes: ['M', 'L', 'Otra talla'],
-    image: '/assets/catalog/slim-fit-nicaragua/blanco-1.webp',
-    soldOut: false,
-    darkBg: '#1e1c18',
-    lightBg: '#eeebe4',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 560, image: '/assets/catalog/slim-fit-nicaragua/blanco-1.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
-
-  // --- MITOS DE LA NOCHE (HERO SHOWCASE / DROP OCTUBRE) ---
-  {
-    id: 'cegua-frente',
-    collection: 'mitos',
-    name: 'LA CEGUA (FRENTE)',
-    description:
-      'Inspirada en el espanto que castiga a los trasnochadores en los caminos solitarios. Estampado DTF de alta definición sobre algodón peinado nicaragüense.',
-    detail: '100% Algodón peinado • Estampado DTF de alta definición • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/cegua-cutout-1.webp',
-    soldOut: false,
-    darkBg: '#0a0a0a',
-    lightBg: '#e6e1d5',
-    colors: [
-      { id: 'negro', label: 'Negro Profundo', bgClass: 'bg-[#121212]', price: 490, image: '/assets/products/cegua-cutout-1.webp' }
-    ],
-    defaultColor: 'negro'
-  },
-  {
-    id: 'cegua-variante',
-    collection: 'mitos',
-    name: 'LA CEGUA (VARIANTE / MODELO)',
-    description:
-      'Segunda perspectiva del mito colonial. Corte holgado con caída perfecta para el clima tropical de Managua y Granada con estampado DTF.',
-    detail: '100% Algodón peinado • Estampado DTF de alta definición • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/cegua-cutout-2.webp',
-    soldOut: false,
-    darkBg: '#0d0d0d',
-    lightBg: '#e6e1d5',
-    colors: [
-      { id: 'negro', label: 'Negro Profundo', bgClass: 'bg-[#121212]', price: 490, image: '/assets/products/cegua-cutout-2.webp' }
-    ],
-    defaultColor: 'negro'
-  },
-  {
-    id: 'deacachimba',
-    collection: 'mitos',
-    name: 'TOP MUY DEACACHIMBA',
-    description:
-      'Expresión cumbre de la jerga popular nicaragüense. Top cropped fresco y versátil con estampado DTF de alta definición.',
-    detail: 'Rib de algodón peinado • Estampado DTF de alta definición • Hecho en Nicaragua',
-    price: 360,
-    sizes: ['Unitalla'],
-    image: '/assets/products/deacachimba-cutout.webp',
-    soldOut: false,
-    darkBg: '#0f1713',
-    lightBg: '#e2ede7',
-    colors: [
-      { id: 'verde', label: 'Blanco / Mangas Verdes', bgClass: 'bg-[#1b4332]', price: 360, image: '/assets/products/deacachimba-cutout.webp' }
-    ],
-    defaultColor: 'verde'
-  },
-  {
-    id: 'top-nicaragua',
-    collection: 'mitos',
-    name: 'TOP NICARAGUA',
-    description:
-      'Orgullo patrio llevado a la moda urbana contemporánea. Silueta ceñida y fresca con estampado DTF de alta definición.',
-    detail: 'Rib de algodón peinado • Estampado DTF de alta definición • Hecho en Nicaragua',
-    price: 360,
-    sizes: ['Unitalla'],
-    image: '/assets/products/nicaragua-cutout.webp',
-    soldOut: false,
-    darkBg: '#0e131f',
-    lightBg: '#e0e7f0',
-    colors: [
-      { id: 'verde', label: 'Blanco / Mangas Verdes', bgClass: 'bg-[#1b4332]', price: 360, image: '/assets/products/nicaragua-cutout.webp' }
-    ],
-    defaultColor: 'verde'
-  },
-
-  // --- SECCIÓN 1: COLECCIÓN RAÍCES ---
-  {
-    id: 'guardabarranco',
-    collection: 'raices',
-    name: 'GUARDABARRANCO',
-    description:
-      'Pájaro nacional de Nicaragua. Ilustración botánica y ornitológica con plumaje turquesa y cola de raqueta sobre textil de autor.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/guardabarranco/crema-1.webp',
-    soldOut: false,
-    darkBg: '#0f2922',
-    lightBg: '#dcece7',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/guardabarranco/crema-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#18181b]', price: 480, image: '/assets/catalog/guardabarranco/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'gueguense',
-    collection: 'raices',
-    name: 'GÜEGÜENSE & MACHO RATÓN',
-    description:
-      'Primera obra teatral y literaria poscolombina de América, Patrimonio de la Humanidad por la UNESCO. Grabado en serigrafía táctil.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/gueguense-macho-raton/crema-1.webp',
-    soldOut: false,
-    darkBg: '#2b1c0e',
-    lightBg: '#efe4d7',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/gueguense-macho-raton/crema-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#18181b]', price: 480, image: '/assets/catalog/gueguense-macho-raton/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'fauna-local',
-    collection: 'raices',
-    name: 'FAUNA LOCAL',
-    description:
-      'El vuelo del Guardabarranco y el Chocoyo en composiciones botánicas. Homenaje a la biodiversidad pinolera sobre tejido premium.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/fauna-local/crema-1.webp',
-    soldOut: false,
-    darkBg: '#0f2622',
-    lightBg: '#dceee7',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/fauna-local/crema-1.webp' },
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/catalog/fauna-local/blanco-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/catalog/fauna-local/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'nicaragua-shirt',
-    collection: 'raices',
-    name: 'NICARAGUA CAMISETA',
-    description:
-      'Lagos, volcanes y flor de Sacuanjoche reunidos en un grabado editorial que resume el orgullo patrio de nuestra tierra.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/nicaragua/crema-1.webp',
-    soldOut: false,
-    darkBg: '#12252e',
-    lightBg: '#ddebee',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/nicaragua/crema-1.webp' },
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/catalog/nicaragua/blanco-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/catalog/nicaragua/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-
-  // --- SECCIÓN 2: COLECCIÓN SAZÓN Y SON NICA ---
-  {
-    id: 'sopa-queso',
-    collection: 'sazon',
-    name: 'SOPA DE QUESO',
-    description:
-      'Hecha como manda la abuela desde la época colonial. Un tributo gráfico al sabor y la memoria de la gastronomía tradicional nicaragüense.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/sopa-photo.webp',
-    soldOut: false,
-    darkBg: '#2e260c',
-    lightBg: '#f0e6c8',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/products/sopa-photo.webp' },
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/products/page2-cutout-2.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'nacatamal',
-    collection: 'sazon',
-    name: 'NACATAMAL',
-    description:
-      'El rey del desayuno de domingo en Nicaragua. Masa de maíz, cerdo criollo, hierbabuena y envoltura de hoja de plátano ilustrada con maestría.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/products/nacatamal-photo.webp',
-    soldOut: true,
-    soldOutLabel: 'AGOTADO TEMPORALMENTE',
-    darkBg: '#1f1b14',
-    lightBg: '#eee8dc',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/products/nacatamal-photo.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
-  {
-    id: 'bunuelos-shirt',
-    collection: 'sazon',
-    name: 'BUÑUELOS CAMISETA',
-    description:
-      'Dulzura tradicional nicaragüense: yuca rallada, queso de crema y baño de miel en caldero colonial. Arte de autor para llevar puesto.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 480,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/bunuelos/blanco-1.webp',
-    soldOut: false,
-    darkBg: '#2a1a0e',
-    lightBg: '#efe2d4',
-    colors: [
-      { id: 'blanco', label: 'Blanco', bgClass: 'bg-white', price: 480, image: '/assets/catalog/bunuelos/blanco-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/catalog/bunuelos/negro-1.webp' }
-    ],
-    defaultColor: 'blanco'
-  },
-
-  // --- SECCIÓN 3: COLECCIÓN ESTAMPAS DEL PUEBLO ---
-  {
-    id: 'leon-sutiaba',
-    collection: 'estampas',
-    name: 'LEÓN Y SOL DE SUTIABA',
-    description:
-      'Herencia indígena y colonial de la primera capital. El Sol de Sutiaba y la torre barroca de la Real Basílica Catedral.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/leon-y-sol-de-sutiaba/crema-1.webp',
-    soldOut: false,
-    darkBg: '#211828',
-    lightBg: '#e8dfea',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/leon-y-sol-de-sutiaba/crema-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/catalog/leon-y-sol-de-sutiaba/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'gigantona',
-    collection: 'estampas',
-    name: 'GIGANTONA Y ENANO CABEZÓN',
-    description:
-      'El alma callejera y picaresca de las fiestas leonesas. Versos, tambores y bailes tradicionales en una ilustración vibrante.',
-    detail: '100% Algodón peinado • Hecho en Nicaragua',
-    price: 490,
-    sizes: ['S', 'M', 'L', 'XL', 'Otra talla'],
-    image: '/assets/catalog/gigantona-y-enano-cabezon/crema-1.webp',
-    soldOut: false,
-    darkBg: '#241416',
-    lightBg: '#ecdfe0',
-    colors: [
-      { id: 'crema', label: 'Crema', bgClass: 'bg-[#e6e1d5]', price: 490, image: '/assets/catalog/gigantona-y-enano-cabezon/crema-1.webp' },
-      { id: 'negro', label: 'Negro', bgClass: 'bg-[#111111]', price: 480, image: '/assets/catalog/gigantona-y-enano-cabezon/negro-1.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-
-  // --- SECCIÓN 4: TOTE BAGS OFICIALES (LONA CRUDA DTF DE INVENTARIO) ---
-  {
-    id: 'tote-bunuelos-bag',
-    collection: 'totebags',
-    name: 'TOTE BUÑUELOS (TIRAS ROJAS)',
-    description:
-      'Bolso utilitario en lona pesada con estampado DTF de alta definición de Buñuelos tradicionales y tiras rojas de alto contraste. Espacioso y duradero.',
-    detail: 'Lona 100% Algodón 12oz • Medidas 32x35 cm • Tiras Rojas • Técnica DTF',
-    price: 430,
-    sizes: ['Unitalla (32×35 cm)'],
-    image: '/assets/products/tote-bunuelos.webp',
-    soldOut: false,
-    darkBg: '#20160d',
-    lightBg: '#eee3d8',
-    colors: [
-      { id: 'tiras-rojas', label: 'Tiras Rojas / Lona Cruda', bgClass: 'bg-[#C8382B]', price: 430, image: '/assets/products/tote-bunuelos.webp' }
-    ],
-    defaultColor: 'tiras-rojas'
-  },
-  {
-    id: 'tote-fauna-local',
-    collection: 'totebags',
-    name: 'TOTE FAUNA LOCAL',
-    description:
-      'Bolso de autor con aves autóctonas nicaragüenses estampadas con nitidez en técnica DTF sobre lona rústica natural. Costuras reforzadas.',
-    detail: 'Lona 100% Algodón 12oz • Medidas 32x35 cm • Tiras Crema • Técnica DTF',
-    price: 430,
-    sizes: ['Unitalla (32×35 cm)'],
-    image: '/assets/products/tote-fauna.webp',
-    soldOut: false,
-    darkBg: '#12241e',
-    lightBg: '#dbece5',
-    colors: [
-      { id: 'crema', label: 'Tiras Crema / Lona Cruda', bgClass: 'bg-[#e6e1d5]', price: 430, image: '/assets/products/tote-fauna.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-  {
-    id: 'tote-nicaragua-bag',
-    collection: 'totebags',
-    name: 'TOTE NICARAGUA',
-    description:
-      'Estampa completa de identidad nacional sobre lienzo natural en técnica DTF. Asas resistentes para llevar al hombro cómodamente.',
-    detail: 'Lona 100% Algodón 12oz • Medidas 32x35 cm • Tiras Crema • Técnica DTF',
-    price: 430,
-    sizes: ['Unitalla (32×35 cm)'],
-    image: '/assets/products/tote-nicaragua.webp',
-    soldOut: false,
-    darkBg: '#122026',
-    lightBg: '#dbe6ec',
-    colors: [
-      { id: 'crema', label: 'Tiras Crema / Lona Cruda', bgClass: 'bg-[#e6e1d5]', price: 430, image: '/assets/products/tote-nicaragua.webp' }
-    ],
-    defaultColor: 'crema'
-  },
-
-  // --- SECCIÓN 5: COLECCIÓN STICKERS ---
-  {
-    id: 'paquete-5-stickers',
-    collection: 'stickers',
-    name: 'PAQUETE DE 5 STICKERS',
-    description:
-      'Set exclusivo de 5 stickers en vinil mate de alto gramaje resistente al agua y rayos UV. Diseños de autor inspirados en la identidad nicaragüense.',
-    detail: 'Vinil mate laminado prémium • Resistente al agua y al sol • Corte troquelado',
-    price: 110,
-    sizes: ['Paquete estándar'],
-    image: '/assets/catalog/stickers/pack-stickers-1.webp',
-    soldOut: false,
-    darkBg: '#0f2922',
-    lightBg: '#dcece7',
-    colors: [
-      { id: 'verde', label: 'Pack Completo', bgClass: 'bg-[#13423A]', price: 110, image: '/assets/catalog/stickers/pack-stickers-1.webp' },
-      { id: 'detalle-1', label: 'Muestrario 1', bgClass: 'bg-[#B91C1C]', price: 110, image: '/assets/catalog/stickers/pack-stickers-2.webp' },
-      { id: 'detalle-2', label: 'Muestrario 2', bgClass: 'bg-[#E9DFCF]', price: 110, image: '/assets/catalog/stickers/pack-stickers-3.webp' },
-      { id: 'detalle-3', label: 'Muestrario 3', bgClass: 'bg-[#111111]', price: 110, image: '/assets/catalog/stickers/pack-stickers-4.webp' },
-      { id: 'detalle-4', label: 'Muestrario 4', bgClass: 'bg-[#1F2A44]', price: 110, image: '/assets/catalog/stickers/pack-stickers-5.webp' }
-    ],
-    defaultColor: 'verde'
-  }
-];
-
-// Blindaje de inmutabilidad contra manipulaciones en runtime
-deepFreeze(NAV_SECTIONS);
-deepFreeze(ALL_CATALOG_PRODUCTS);
-
 // Helper para reconciliación contra el catálogo oficial congelado
 const resolveCanonicalItem = (rawItem) => resolveCanonicalCartItem(rawItem, ALL_CATALOG_PRODUCTS);
 
-// Divisiones por colección para las secciones y carruseles
-const JINGLE_BELLS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'jingle-bells');
+// Divisiones por colección para el Hero y las secciones inferiores
 const MITOS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'mitos');
-const RAICES_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'raices');
-const SAZON_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'sazon');
-const ESTAMPAS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'estampas');
-const TOTE_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'totebags');
-const STICKERS_ITEMS = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === 'stickers');
+const LOWER_COLLECTIONS = ACTIVE_COLLECTIONS.filter((c) => !c.isHero);
 
 // Función helper para obtener 3 elementos cíclicos de forma segura
 const getCyclicItems = (arr, startIndex, count = 3) => {
@@ -598,7 +154,10 @@ function CarouselProductCard({
   onAddToCart,
   onOpenSizeGuide
 }) {
-  const safeSizes = Array.isArray(product?.sizes) && product.sizes.length > 0 ? product.sizes : ['Unitalla'];
+  const safeSizes = useMemo(
+    () => (Array.isArray(product?.sizes) && product.sizes.length > 0 ? product.sizes : ['Unitalla']),
+    [product?.sizes]
+  );
   const safeColors = useMemo(
     () => (Array.isArray(product?.colors) ? product.colors : []),
     [product?.colors]
@@ -626,6 +185,20 @@ function CarouselProductCard({
     if (safeColors.length === 0) return null;
     return safeColors.find((c) => c.id === selectedColor) || safeColors[0] || null;
   }, [safeColors, selectedColor]);
+
+  const activeSizes = useMemo(() => {
+    if (Array.isArray(currentColorVariant?.sizes) && currentColorVariant.sizes.length > 0) {
+      return currentColorVariant.sizes;
+    }
+    return safeSizes;
+  }, [currentColorVariant, safeSizes]);
+
+  // Sincronizar talla seleccionada si cambia el color y la talla anterior no está disponible
+  useEffect(() => {
+    if (activeSizes.length > 0 && !activeSizes.includes(selectedSize)) {
+      setSelectedSize(activeSizes.includes('M') ? 'M' : activeSizes[0]);
+    }
+  }, [activeSizes, selectedSize]);
 
   const currentPrice = currentColorVariant?.price || product?.price || 480;
   const currentImage = currentColorVariant?.image || product?.image || '';
@@ -743,7 +316,7 @@ function CarouselProductCard({
           )}
 
           {/* Selector de Tallas */}
-          {product.sizes && product.sizes.length > 1 && (
+          {activeSizes && activeSizes.length > 1 && (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] uppercase tracking-wider opacity-75 font-medium">
@@ -758,7 +331,7 @@ function CarouselProductCard({
                 </button>
               </div>
               <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                {product.sizes.map((sz) => {
+                {activeSizes.map((sz) => {
                   const activeSz = selectedSize === sz;
                   return (
                     <button
@@ -892,11 +465,14 @@ function CollectionCarouselSection({
 
   const safeIndex = safeItems.length > 0 ? (index % safeItems.length) : 0;
   const visibleItems = useMemo(() => {
+    if (safeItems.length === 0) return [];
     if (safeItems.length === 1) {
       return [{ item: safeItems[0], originalIndex: 0 }];
     }
-    return getCyclicItems(safeItems, safeIndex, 3);
+    return getCyclicItems(safeItems, safeIndex, Math.min(3, safeItems.length));
   }, [safeItems, safeIndex]);
+
+  if (safeItems.length === 0) return null;
 
   return (
     <section
@@ -969,6 +545,8 @@ function CollectionCarouselSection({
               className={
                 safeItems.length === 1
                   ? 'flex justify-center'
+                  : safeItems.length === 2
+                  ? 'grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8'
                   : 'grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8'
               }
             >
@@ -1104,6 +682,7 @@ function AppContent() {
   // Manejador del Slider Hero
   const handleHeroSlide = useCallback(
     (dir) => {
+      if (MITOS_ITEMS.length === 0) return;
       setDirection(dir);
       setHeroIndex((prev) => {
         const total = MITOS_ITEMS.length;
@@ -1168,7 +747,7 @@ function AppContent() {
   };
 
   const handleAddHeroToCart = () => {
-    if (currentHeroProduct.soldOut) return;
+    if (!currentHeroProduct || currentHeroProduct.soldOut) return;
     const sizeToUse = currentHeroProduct.sizes.includes(heroSize)
       ? heroSize
       : currentHeroProduct.sizes[0];
@@ -1358,6 +937,7 @@ function AppContent() {
       </header>
 
       {/* ================= HERO SHOWCASE: MITOS DE LA NOCHE (LAYOUT EDITORIAL EXPANDIDO) ================= */}
+      {MITOS_ITEMS.length > 0 && currentHeroProduct && (
       <section
         id="hero"
         onTouchStart={handleTouchStart}
@@ -1596,84 +1176,28 @@ function AppContent() {
           </p>
         </div>
       </section>
+      )}
 
-      {/* ================= SECCIÓN NUEVA: JINGLE BELLS (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
-      <CollectionCarouselSection
-        id="jingle-bells"
-        title="COLECCIÓN JINGLE BELLS"
-        subtitle="Edición especial de temporada: suéteres off-the-shoulder, hoodies de autor y estampas navideñas sobre textil prémium nicaragüense."
-        items={JINGLE_BELLS_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
-
-      {/* ================= SECCIÓN 1: RAÍCES (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
-      <CollectionCarouselSection
-        id="raices"
-        title="RAÍCES"
-        subtitle="Herencia botánica, aves insignes y las primeras letras teatrales de América sobre algodón peinado nicaragüense."
-        items={RAICES_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
-
-      {/* ================= SECCIÓN 2: SAZÓN Y SON NICA (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
-      <CollectionCarouselSection
-        id="sazon"
-        title="SAZÓN Y SON NICA"
-        subtitle="La memoria gastronómica de los domingos pinoleros: el caldero colonial de miel, la masa criolla de maíz en hoja de plátano y el caldo dorado de queso."
-        items={SAZON_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
-
-      {/* ================= SECCIÓN 3: ESTAMPAS DEL PUEBLO (CARRUSEL EN BUCLE 3 COLUMNAS) ================= */}
-      <CollectionCarouselSection
-        id="estampas"
-        title="ESTAMPAS DEL PUEBLO"
-        subtitle="El Sol de Sutiaba y la alegría picaresca de las fiestas patronales de León sobre algodón peinado nicaragüense."
-        items={ESTAMPAS_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
-
-      {/* ================= SECCIÓN 4: TOTE BAGS (CARRUSEL EN BUCLE CON FOTOS DE LONA CRUDA DTF) ================= */}
-      <CollectionCarouselSection
-        id="totebags"
-        title="TOTE BAGS"
-        subtitle="Bolsos utilitarios confeccionados en lona 100% algodón crudo de 12oz de alto gramaje con estampado DTF de alta definición y asas reforzadas."
-        items={TOTE_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
-
-      {/* ================= SECCIÓN 5: STICKERS ================= */}
-      <CollectionCarouselSection
-        id="stickers"
-        title="STICKERS"
-        subtitle="Set exclusivo de 5 stickers troquelados en vinil mate de alta resistencia al agua y rayos solares con ilustraciones de identidad popular pinolera."
-        items={STICKERS_ITEMS}
-        currency={currency}
-        formatPrice={formatPrice}
-        isInverted={isInverted}
-        onAddToCart={addItemToCart}
-        onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
-      />
+      {/* ================= SECCIONES DINÁMICAS DE COLECCIONES ACTIVAS ================= */}
+      <div className={MITOS_ITEMS.length === 0 ? 'pt-24 sm:pt-28' : ''}>
+        {LOWER_COLLECTIONS.map((col) => {
+          const colItems = ALL_CATALOG_PRODUCTS.filter((p) => p.collection === col.id);
+          return (
+            <CollectionCarouselSection
+              key={col.id}
+              id={col.navId}
+              title={col.title}
+              subtitle={col.subtitle}
+              items={colItems}
+              currency={currency}
+              formatPrice={formatPrice}
+              isInverted={isInverted}
+              onAddToCart={addItemToCart}
+              onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
+            />
+          );
+        })}
+      </div>
 
       {/* ================= SECCIÓN 6: NUESTRA HISTORIA / MANIFIESTO (#historia) ================= */}
       <section

@@ -1,0 +1,45 @@
+tipo_registro,id,coleccion,nombre,variante_color,tallas_activas,estado
+COLECCION,mitos,mitos,Mitos de la Noche,TODAS,TODAS,DISPONIBLE
+COLECCION,jingle-bells,jingle-bells,Colección Jingle Bells,TODAS,TODAS,DISPONIBLE
+COLECCION,raices,raices,Raíces,TODAS,TODAS,DISPONIBLE
+COLECCION,sazon,sazon,Sazón y Son Nica,TODAS,TODAS,DISPONIBLE
+COLECCION,estampas,estampas,Estampas del Pueblo,TODAS,TODAS,DISPONIBLE
+COLECCION,totebags,totebags,Tote Bags,TODAS,TODAS,DISPONIBLE
+COLECCION,stickers,stickers,Stickers,TODAS,TODAS,DISPONIBLE
+ITEM,sueter-sacuanjoche,jingle-bells,SUÉTER OFF THE SHOULDER SACUANJOCHE,rojo,"S, M, L, Otra talla",DISPONIBLE
+ITEM,hoodie-bacanal,jingle-bells,HOODIE BACANAL CLUB,negro,"M, Otra talla",DISPONIBLE
+ITEM,hoodie-bacanal,jingle-bells,HOODIE BACANAL CLUB,verde,"S, M, Otra talla",DISPONIBLE
+ITEM,estampas-navidenas,jingle-bells,CAMISETA ESTAMPAS NAVIDEÑAS,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,guardabarranco-nicaragua,jingle-bells,CAMISETA GUARDABARRANCO / NICARAGUA,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,slim-fit-nicaragua,jingle-bells,SLIM FIT NICARAGUA,blanco,"M, L, Otra talla",DISPONIBLE
+ITEM,cegua-frente,mitos,LA CEGUA (FRENTE),negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,cegua-variante,mitos,LA CEGUA (VARIANTE / MODELO),negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,deacachimba,mitos,TOP MUY DEACACHIMBA,verde,Unitalla,DISPONIBLE
+ITEM,top-nicaragua,mitos,TOP NICARAGUA,verde,Unitalla,DISPONIBLE
+ITEM,guardabarranco,raices,GUARDABARRANCO,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,guardabarranco,raices,GUARDABARRANCO,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,gueguense,raices,GÜEGÜENSE & MACHO RATÓN,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,gueguense,raices,GÜEGÜENSE & MACHO RATÓN,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,fauna-local,raices,FAUNA LOCAL,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,fauna-local,raices,FAUNA LOCAL,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,fauna-local,raices,FAUNA LOCAL,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,nicaragua-shirt,raices,NICARAGUA CAMISETA,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,nicaragua-shirt,raices,NICARAGUA CAMISETA,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,nicaragua-shirt,raices,NICARAGUA CAMISETA,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,sopa-queso,sazon,SOPA DE QUESO,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,sopa-queso,sazon,SOPA DE QUESO,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,nacatamal,sazon,NACATAMAL,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,bunuelos-shirt,sazon,BUÑUELOS CAMISETA,blanco,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,bunuelos-shirt,sazon,BUÑUELOS CAMISETA,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,leon-sutiaba,estampas,LEÓN Y SOL DE SUTIABA,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,leon-sutiaba,estampas,LEÓN Y SOL DE SUTIABA,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,gigantona,estampas,GIGANTONA Y ENANO CABEZÓN,crema,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,gigantona,estampas,GIGANTONA Y ENANO CABEZÓN,negro,"S, M, L, XL, Otra talla",DISPONIBLE
+ITEM,tote-bunuelos-bag,totebags,TOTE BUÑUELOS (TIRAS ROJAS),tiras-rojas,Unitalla (32×35 cm),DISPONIBLE
+ITEM,tote-fauna-local,totebags,TOTE FAUNA LOCAL,crema,Unitalla (32×35 cm),DISPONIBLE
+ITEM,tote-nicaragua-bag,totebags,TOTE NICARAGUA,crema,Unitalla (32×35 cm),DISPONIBLE
+ITEM,paquete-5-stickers,stickers,PAQUETE DE 5 STICKERS,verde,Paquete estándar,DISPONIBLE
+ITEM,paquete-5-stickers,stickers,PAQUETE DE 5 STICKERS,detalle-1,Paquete estándar,DISPONIBLE
+ITEM,paquete-5-stickers,stickers,PAQUETE DE 5 STICKERS,detalle-2,Paquete estándar,DISPONIBLE
+ITEM,paquete-5-stickers,stickers,PAQUETE DE 5 STICKERS,detalle-3,Paquete estándar,DISPONIBLE
+ITEM,paquete-5-stickers,stickers,PAQUETE DE 5 STICKERS,detalle-4,Paquete estándar,DISPONIBLE
